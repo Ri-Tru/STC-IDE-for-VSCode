@@ -1,0 +1,64 @@
+{
+  "name": "stc-ide-for-vscode",
+  "displayName": "STC IDE for VSCode",
+  "description": "Support for STC microcontrollers developing in VSCode.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.140.0"
+  },
+  "l10n": "./l10n",
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "breakpoints": [
+      {
+        "language": "c"
+      },
+      {
+        "language": "asm"
+      }
+    ],
+    "commands": [
+      {
+        "command": "stc-ide.build",
+        "title": "%title.stc-ide.build%",
+        "icon": "$(build)"
+      },
+      {
+        "command": "stc-ide.connect",
+        "title": "%title.stc-ide.connect%"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "stc-ide.build",
+          "group": "navigation",
+          "when": "editorLangId == c"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test:unit": "vitest run",
+    "test:watch": "vitest",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/vscode": "^1.146.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.4"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-only",
+  "type": "commonjs",
+  "dependencies": {
+    "serialport": "^13.0.0"
+  }
+}
