@@ -2,8 +2,10 @@
   "connected": "Connected",
   "disconnected": "Disconnected",
   "connectToDebugger": "Connect to debugger...",
+  "disconnectDebugger": "Disconnect debugger",
   "unknowDevice": "Unknow device",
   "foundNoDevice": "Cannot find any devices!",
   "chooseDeviceDescription": "Choose device to be connected...",
-  "chooseDeviceTitle": "Choose Device"
+  "chooseDeviceTitle": "Choose Device",
+  "deviceDisconnected": "Device disconnected"
 }

@@ -2,8 +2,10 @@
   "connected": "已连接",
   "disconnected": "未连接",
   "connectToDebugger": "连接至调试器...",
+  "disconnectDebugger": "断开调试器连接",
   "unknowDevice": "未知设备",
   "foundNoDevice": "未找到任何设备！",
   "chooseDeviceDescription": "选择要连接的设备...",
-  "chooseDeviceTitle": "选择设备"
+  "chooseDeviceTitle": "选择设备",
+  "deviceDisconnected": "设备已断开！"
 }
