@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src {{cspSource}} 'unsafe-inline'; script-src 'nonce-{{nonce}}';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>工程配置</title>
+    <style>
+      :root {
+        font-family: var(--vscode-font-family);
+        font-size: var(--vscode-font-size);
+        color: var(--vscode-foreground);
+        background: var(--vscode-editor-background);
+      }
+
+      /* ===== 修改核心：去掉 max-width 和 margin 居中 ===== */
+      body {
+        /* 移除 max-width: 800px; 和 margin: 0 auto; */
+        padding: 20px 40px; /* 左边留一点间距，右边留一点 */
+        box-sizing: border-box;
+      }
+
+      h1 {
+        font-size: 1.5em;
+        margin-top: 0;
+        margin-bottom: 24px;
+      }
+
+      details.section {
+        margin-bottom: 8px;
+        border-bottom: 1px solid var(--vscode-panel-border);
+      }
+
+      details.section:last-of-type {
+        border-bottom: none;
+      }
+
+      summary {
+        padding: 12px 0;
+        font-size: 1.1em;
+        font-weight: bold;
+        cursor: pointer;
+        user-select: none;
+        outline: none;
+      }
+
+      details.section[open] summary {
+        margin-bottom: 16px;
+      }
+
+      .section-content {
+        padding: 0 0 16px 16px;
+      }
+
+      .fields {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .field label,
+      .check label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.9em;
+        color: var(--vscode-input-foreground);
+      }
+
+      .field small {
+        display: block;
+        margin-top: 4px;
+        color: var(--vscode-descriptionForeground);
+      }
+
+      /* ===== 修改核心：让输入框占据全部可用宽度，但限制一个最大宽度防止太离谱 ===== */
+      input:not([type="checkbox"]),
+      select,
+      textarea {
+        box-sizing: border-box;
+        width: 100%;
+        /* 这里原来限制 400px，现在放宽到 600px 或者直接去掉。
+           如果你想输入框多长，改这个数字即可 */
+        max-width: 600px;
+        padding: 6px 8px;
+        color: var(--vscode-input-foreground);
+        background: var(--vscode-input-background);
+        border: 1px solid
+          var(--vscode-input-border, var(--vscode-widget-border));
+        border-radius: 2px;
+      }
+
+      textarea {
+        min-height: 76px;
+        resize: vertical;
+        font-family: var(--vscode-editor-font-family);
+        max-width: 100%; /* 文本域可以更宽一点 */
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 1px solid var(--vscode-focusBorder);
+      }
+
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .check label {
+        margin: 0;
+        cursor: pointer;
+      }
+
+      input[type="checkbox"] {
+        accent-color: var(--vscode-checkbox-background);
+        cursor: pointer;
+      }
+
+      .checks {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      button {
+        margin-top: 10px;
+        padding: 7px 14px;
+        color: var(--vscode-button-foreground);
+        background: var(--vscode-button-background);
+        border: 0;
+        border-radius: 2px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: var(--vscode-button-hoverBackground);
+      }
+      button:focus-visible {
+        outline: 1px solid var(--vscode-focusBorder);
+      }
+      #status {
+        margin-left: 12px;
+        color: var(--vscode-descriptionForeground);
+      }
+      #status.error {
+        color: var(--vscode-errorForeground);
+      }
+      #files-list:disabled {
+        opacity: 0.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>STC 工程配置</h1>
+    <form id="config-form">
+      <!-- 你的 HTML 结构不变，我为了节省篇幅省略了中间部分，你自己保持不变即可 -->
+      <details class="section" open>
+        <summary>工程与编码</summary>
+        <div class="section-content">
+          <div class="fields">
+            <div class="field">
+              <label for="name">工程名</label>
+              <input id="name" type="text" />
+            </div>
+            <div class="field">
+              <label for="target">目标型号</label>
+              <select id="target">
+                <option>STC32G12K128</option>
+                <option>STC32G8K64</option>
+                <option>AI8051U</option>
+                <option>STC32G144K246</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stringEncoding">字符串编码</label>
+              <input id="stringEncoding" type="text" />
+            </div>
+            <div class="field">
+              <label for="sourceEncoding">源文件编码</label>
+              <select id="sourceEncoding">
+                <option>auto</option>
+                <option>utf-8</option>
+                <option>utf8</option>
+                <option>gb2312</option>
+                <option>gbk</option>
+                <option>gb18030</option>
+                <option>cp936</option>
+                <option>utf-16le</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="section" close>
+        <summary>内存与地址</summary>
+        <div class="fields">
+          <div class="field">
+            <label for="eepromSize">EEPROM 大小（字节）</label>
+            <input id="eepromSize" type="number" min="0" max="65535" step="1" />
+          </div>
+          <div class="field">
+            <label for="codeBase">代码基址</label>
+            <input id="codeBase" type="text" placeholder="FF:0000" />
+          </div>
+        </div>
+        <div class="checks" style="margin-top: 14px">
+          <div class="check">
+            <input id="eepromCode" type="checkbox" /><label for="eepromCode"
+              >EEPROM 区放代码</label
+            >
+          </div>
+          <div class="check">
+            <input id="vecFollow" type="checkbox" /><label for="vecFollow"
+              >中断向量跟随</label
+            >
+          </div>
+          <div class="check">
+            <input id="atomicRangeProtect" type="checkbox" /><label
+              for="atomicRangeProtect"
+              >原子区间保护</label
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="section" close>
+        <summary>编译选项</summary>
+        <div class="fields">
+          <div class="field">
+            <label for="ptrMode">指针宽度</label>
+            <select id="ptrMode">
+              <option>16</option>
+              <option>24</option>
+              <option>32</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mathLib">数学库</label>
+            <select id="mathLib">
+              <option value="null">型号默认</option>
+              <option value="mdu32">mdu32</option>
+              <option value="soft">soft</option>
+            </select>
+          </div>
+        </div>
+        <div class="checks" style="margin-top: 14px">
+          <div class="check">
+            <input id="keepUnusedFunctions" type="checkbox" /><label
+              for="keepUnusedFunctions"
+              >保留未引用函数</label
+            >
+          </div>
+          <div class="check">
+            <input id="optimize" type="checkbox" /><label for="optimize"
+              >启用优化</label
+            >
+          </div>
+          <div class="check">
+            <input id="atomicProtect" type="checkbox" /><label
+              for="atomicProtect"
+              >原子保护</label
+            >
+          </div>
+        </div>
+      </details>
+
+      <details class="section" close>
+        <summary>产物路径</summary>
+        <div class="fields">
+          <div class="field">
+            <label for="outDir">输出目录</label
+            ><input id="outDir" type="text" />
+          </div>
+          <div class="field">
+            <label for="hexName">HEX 文件名</label
+            ><input id="hexName" type="text" />
+          </div>
+          <div class="field">
+            <label for="asmName">ASM 文件名</label
+            ><input id="asmName" type="text" />
+          </div>
+          <div class="field">
+            <label for="reportName">报告文件名</label
+            ><input id="reportName" type="text" />
+          </div>
+        </div>
+      </details>
+
+      <details class="section" close>
+        <summary>源文件</summary>
+        <div class="fields">
+          <div class="field">
+            <label for="include">包含路径（每行一项）</label>
+            <textarea id="include"></textarea>
+          </div>
+          <div class="field">
+            <label for="exclude">排除规则（每行一项）</label>
+            <textarea id="exclude"></textarea>
+          </div>
+          <div class="field">
+            <label for="libs">额外库（每行一项）</label>
+            <textarea id="libs"></textarea>
+          </div>
+        </div>
+        <div class="check" style="margin-top: 14px">
+          <input id="files-enabled" type="checkbox" />
+          <label for="files-enabled">使用显式文件列表（否则为 null）</label>
+        </div>
+        <div class="field" style="margin-top: 10px">
+          <label for="files-list">文件列表（每行一项）</label>
+          <textarea id="files-list" disabled></textarea>
+        </div>
+      </details>
+
+      <!-- 保存按钮 -->
+      <div style="margin-top: 20px">
+        <button id="save" type="submit">保存配置</button>
+        <span id="status" role="status"></span>
+      </div>
+    </form>
+
+    <script nonce="{{nonce}}">
+      const vscode = acquireVsCodeApi();
+      const defaults = {
+        name: "project",
+        target: "STC32G12K128",
+        stringEncoding: "gb2312",
+        sourceEncoding: "auto",
+        eepromSize: 1024,
+        codeBase: "FF:0000",
+        eepromCode: false,
+        vecFollow: false,
+        atomicRangeProtect: false,
+        ptrMode: "24",
+        mathLib: null,
+        keepUnusedFunctions: false,
+        optimize: true,
+        atomicProtect: true,
+        outDir: "build",
+        hexName: "output.hex",
+        asmName: "output.asm",
+        reportName: "output.json",
+        include: ["."],
+        exclude: [],
+        files: null,
+        libs: [],
+      };
+
+      const byId = (id) => document.getElementById(id);
+      const listToText = (value) =>
+        Array.isArray(value) ? value.join("\n") : "";
+      const textToList = (value) =>
+        value
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter(Boolean);
+
+      function asBoolean(value, fallback) {
+        if (value === true || value === 1 || value === "true") return true;
+        if (value === false || value === 0 || value === "false") return false;
+        return fallback;
+      }
+
+      function showStatus(text, isError = false) {
+        const status = byId("status");
+        status.textContent = text;
+        status.classList.toggle("error", isError);
+      }
+
+      function loadConfig(config) {
+        config = { ...defaults, ...config };
+        for (const id of [
+          "name",
+          "target",
+          "stringEncoding",
+          "sourceEncoding",
+          "codeBase",
+          "ptrMode",
+          "outDir",
+          "hexName",
+          "asmName",
+          "reportName",
+        ]) {
+          byId(id).value = config[id] ?? defaults[id];
+        }
+
+        byId("eepromSize").value = Number.isInteger(config.eepromSize)
+          ? config.eepromSize
+          : defaults.eepromSize;
+        for (const id of [
+          "eepromCode",
+          "vecFollow",
+          "atomicRangeProtect",
+          "keepUnusedFunctions",
+          "optimize",
+          "atomicProtect",
+        ]) {
+          byId(id).checked = asBoolean(config[id], defaults[id]);
+        }
+        byId("mathLib").value =
+          config.mathLib === "mdu32" || config.mathLib === "soft"
+            ? config.mathLib
+            : "null";
+        for (const id of ["include", "exclude", "libs"])
+          byId(id).value = listToText(config[id]);
+
+        const hasFiles = Array.isArray(config.files);
+        byId("files-enabled").checked = hasFiles;
+        byId("files-list").disabled = !hasFiles;
+        byId("files-list").value = listToText(config.files);
+      }
+
+      function collectConfig() {
+        const config = {};
+        for (const id of [
+          "name",
+          "target",
+          "stringEncoding",
+          "sourceEncoding",
+          "codeBase",
+          "ptrMode",
+          "outDir",
+          "hexName",
+          "asmName",
+          "reportName",
+        ]) {
+          config[id] = byId(id).value.trim();
+        }
+        config.eepromSize =
+          byId("eepromSize").value === ""
+            ? NaN
+            : Number(byId("eepromSize").value);
+        for (const id of [
+          "eepromCode",
+          "vecFollow",
+          "atomicRangeProtect",
+          "keepUnusedFunctions",
+          "optimize",
+          "atomicProtect",
+        ]) {
+          config[id] = byId(id).checked;
+        }
+        config.mathLib =
+          byId("mathLib").value === "null" ? null : byId("mathLib").value;
+        for (const id of ["include", "exclude", "libs"])
+          config[id] = textToList(byId(id).value);
+        config.files = byId("files-enabled").checked
+          ? textToList(byId("files-list").value)
+          : null;
+        return config;
+      }
+
+      byId("files-enabled").addEventListener("change", (event) => {
+        byId("files-list").disabled = !event.target.checked;
+      });
+
+      byId("config-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const config = collectConfig();
+        if (
+          !config.name ||
+          !config.target ||
+          !config.stringEncoding ||
+          !config.outDir ||
+          !config.hexName ||
+          !config.asmName ||
+          !config.reportName ||
+          !Number.isInteger(config.eepromSize) ||
+          config.eepromSize < 0 ||
+          config.eepromSize > 65535 ||
+          (!byId("files-enabled").checked && config.include.length === 0) ||
+          (byId("files-enabled").checked && config.files.length === 0)
+        ) {
+          showStatus("请检查必填项、文件列表和 EEPROM 范围（0–65535）。", true);
+          return;
+        }
+        byId("save").disabled = true;
+        showStatus("正在保存…");
+        vscode.postMessage({ command: "saveConfig", data: config });
+      });
+
+      window.addEventListener("message", (event) => {
+        const message = event.data;
+        if (message.command === "loadConfig") loadConfig(message.data);
+        if (message.command === "saveSuccess") {
+          byId("save").disabled = false;
+          showStatus("保存成功。");
+        }
+        if (message.command === "showError") {
+          byId("save").disabled = false;
+          showStatus(message.message || "操作失败。", true);
+        }
+      });
+
+      vscode.postMessage({ command: "getConfig" });
+    </script>
+  </body>
+</html>

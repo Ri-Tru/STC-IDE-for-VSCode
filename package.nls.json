@@ -1,3 +1,6 @@
 {
-  "title.stc-ide.build": "Build"
+  "title.stc-ide.build": "Build",
+  "title.stc-ide.connect": "Connect to device",
+  "title.stc-ide.editConfigUI": "Edit Configuration in UI",
+  "title.stc-ide.editConfigFile": "Edit Configuration File"
 }

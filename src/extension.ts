@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 
+import { registerEditConfigCmd } from './editConfigCmd';
 import { registerLinkStatusBarItem } from './linkStatusBarItem';
 
 /**
@@ -10,6 +11,7 @@ import { registerLinkStatusBarItem } from './linkStatusBarItem';
 export function activate(context: vscode.ExtensionContext): void {
     console.log("Hello World!");
     registerLinkStatusBarItem(context);
+    registerEditConfigCmd(context);
 }
 
 /**

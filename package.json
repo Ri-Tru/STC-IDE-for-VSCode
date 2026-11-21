@@ -29,6 +29,16 @@
       {
         "command": "stc-ide.connect",
         "title": "%title.stc-ide.connect%"
+      },
+      {
+        "command": "stc-ide.editConfigUI",
+        "title": "%title.stc-ide.editConfigUI%",
+        "icon": "$(wand)"
+      },
+      {
+        "command": "stc-ide.editConfigFile",
+        "title": "%title.stc-ide.editConfigFile%",
+        "icon": "$(file-code)"
       }
     ],
     "menus": {
@@ -37,6 +47,16 @@
           "command": "stc-ide.build",
           "group": "navigation",
           "when": "editorLangId == c"
+        },
+        {
+          "command": "stc-ide.editConfigUI",
+          "group": "navigation",
+          "when": "resourceFilename =~ /.stcproj.json/i"
+        },
+        {
+          "command": "stc-ide.editConfigFile",
+          "group": "navigation",
+          "when": "activeWebviewPanelId == stcProjectConfig"
         }
       ]
     }
