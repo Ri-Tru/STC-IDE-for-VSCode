@@ -1,13 +1,13 @@
 import * as vscode from 'vscode';
 import { randomBytes } from 'node:crypto';
 
-const CONFIG_FILE_PATTERN = /\.stcproj\.json$/i;
+const CONFIG_FILE = /(\\|\/)stcide\.json$/i;
 let configFileUri: vscode.Uri | undefined;
 
 export function registerEditConfigCmd(context: vscode.ExtensionContext): void {
     const editConfigUiCmd = vscode.commands.registerCommand("stc-ide.editConfigUI", async () => {
         const uri = vscode.window.activeTextEditor?.document.uri;
-        if (!uri || !CONFIG_FILE_PATTERN.test(uri.path)) {
+        if (!uri || !CONFIG_FILE.test(uri.path)) {
             vscode.window.showErrorMessage(vscode.l10n.t('openProjectConfig'));
             return;
         }

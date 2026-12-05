@@ -51,7 +51,7 @@
         {
           "command": "stc-ide.editConfigUI",
           "group": "navigation",
-          "when": "resourceFilename =~ /.stcproj.json/i"
+          "when": "resourceFilename == stcide.json"
         },
         {
           "command": "stc-ide.editConfigFile",
@@ -80,6 +80,7 @@
   "type": "commonjs",
   "dependencies": {
     "serialport": "^13.0.0",
+    "stc-cc-compiler": "file:3rd/stc-cc-compiler-0.4.0.tgz",
     "usb": "^3.3.1"
   }
 }
