@@ -17,6 +17,7 @@
     "out",
     "src/**/*.test.ts",
     "src/test/**",
-    "l10n/**/*.ts"
+    "l10n/**/*.ts",
+    "ref"
   ]
 }

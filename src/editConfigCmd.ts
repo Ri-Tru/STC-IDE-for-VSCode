@@ -1,81 +1,104 @@
 import * as vscode from 'vscode';
 import { randomBytes } from 'node:crypto';
 
-const CONFIG_FILE = /(\\|\/)stcide\.json$/i;
+const VIEW_TYPE = 'stc-ide.configEditor';
+const HTML_RELATIVE_PATH = ['assets', 'configUI.html'] as const;
+
 let configFileUri: vscode.Uri | undefined;
 
 export function registerEditConfigCmd(context: vscode.ExtensionContext): void {
-    const editConfigUiCmd = vscode.commands.registerCommand("stc-ide.editConfigUI", async () => {
+    const provider = new ConfigEditorProvider(context);
+
+    const editConfigCmd = vscode.commands.registerCommand('stc-ide.editConfig', async () => {
         const uri = vscode.window.activeTextEditor?.document.uri;
-        if (!uri || !CONFIG_FILE.test(uri.path)) {
-            vscode.window.showErrorMessage(vscode.l10n.t('openProjectConfig'));
+        if (!uri) {
             return;
         }
+        const workspaceFolder = vscode.workspace.getWorkspaceFolder(uri);
+        const configFile = vscode.Uri.joinPath(workspaceFolder!.uri, "stcide.json");
+        await vscode.commands.executeCommand('vscode.open', configFile);
+    });
 
-        configFileUri = uri;
-        const panel = vscode.window.createWebviewPanel(
-            'stcProjectConfig',
-            vscode.l10n.t('projectConfig'),
-            vscode.ViewColumn.Active,
-            { enableScripts: true, localResourceRoots: [] }
+    context.subscriptions.push(
+        vscode.window.registerCustomEditorProvider(VIEW_TYPE, provider, {
+            webviewOptions: { retainContextWhenHidden: true },
+            supportsMultipleEditorsPerDocument: false,
+        }),
+        editConfigCmd
+    );
+}
+
+class ConfigEditorProvider implements vscode.CustomTextEditorProvider {
+    constructor(private readonly context: vscode.ExtensionContext) { }
+
+    async resolveCustomTextEditor(document: vscode.TextDocument,
+        panel: vscode.WebviewPanel, _token: vscode.CancellationToken
+    ): Promise<void> {
+        configFileUri = document.uri;
+
+        panel.webview.options = {
+            enableScripts: true,
+            localResourceRoots: [],   // 与原命令保持一致；HTML 若引用外部资源需加入 assets 目录
+        };
+        panel.iconPath = new vscode.ThemeIcon(
+            'wand',
+            new vscode.ThemeColor('terminal.ansiBlue')
         );
-        panel.iconPath = new vscode.ThemeIcon("wand", new vscode.ThemeColor("terminal.ansiBlue"));
-        context.subscriptions.push(panel);
 
         const messages = panel.webview.onDidReceiveMessage(async (message: unknown) => {
             if (!isRecord(message) || typeof message.command !== 'string') return;
 
             try {
                 if (message.command === 'getConfig') {
-                    const document = await vscode.workspace.openTextDocument(uri);
                     const config = parseConfig(document.getText());
                     await panel.webview.postMessage({ command: 'loadConfig', data: config });
                 } else if (message.command === 'saveConfig') {
                     if (!isRecord(message.data)) throw new Error('Invalid configuration data.');
-                    await saveConfig(uri, message.data);
+                    await saveConfig(document, message.data);
                     await panel.webview.postMessage({ command: 'saveSuccess' });
                 }
             } catch (error) {
                 await panel.webview.postMessage({
                     command: 'showError',
-                    message: error instanceof Error ? error.message : String(error)
+                    message: error instanceof Error ? error.message : String(error),
                 });
             }
         });
         panel.onDidDispose(() => messages.dispose());
 
         try {
-            const htmlUri = vscode.Uri.joinPath(context.extensionUri, 'assets', 'configUI.html');
-            const html = new TextDecoder().decode(await vscode.workspace.fs.readFile(htmlUri));
-            const nonce = randomBytes(16).toString('base64');
-            panel.webview.html = html
-                .replace('{{cspSource}}', panel.webview.cspSource)
-                .replace(/\{\{nonce\}\}/g, nonce);
+            panel.webview.html = await renderConfigHtml(this.context, panel.webview);
         } catch (error) {
             panel.dispose();
             vscode.window.showErrorMessage(error instanceof Error ? error.message : String(error));
         }
-    });
-
-    const editConfigFileCmd = vscode.commands.registerCommand("stc-ide.editConfigFile", async () => {
-        if (configFileUri === undefined) return;
-        const document = await vscode.workspace.openTextDocument(configFileUri);
-        await vscode.window.showTextDocument(document);
-    })
-
-    context.subscriptions.push(editConfigUiCmd, editConfigFileCmd);
+    }
 }
 
-async function saveConfig(uri: vscode.Uri, values: Record<string, unknown>): Promise<void> {
-    const document = await vscode.workspace.openTextDocument(uri);
+async function renderConfigHtml(context: vscode.ExtensionContext, webview: vscode.Webview): Promise<string> {
+    const htmlUri = vscode.Uri.joinPath(context.extensionUri, ...HTML_RELATIVE_PATH);
+    const html = new TextDecoder().decode(await vscode.workspace.fs.readFile(htmlUri));
+    const nonce = randomBytes(16).toString('base64');
+    return html
+        .replace('{{cspSource}}', webview.cspSource)
+        .replace(/\{\{nonce\}\}/g, nonce);
+}
+
+async function saveConfig(document: vscode.TextDocument, values: Record<string, unknown>): Promise<void> {
     const config = { ...parseConfig(document.getText()), ...values };
     const contents = `${JSON.stringify(config, null, 2)}\n`;
     const edit = new vscode.WorkspaceEdit();
-    edit.replace(uri, new vscode.Range(document.positionAt(0), document.positionAt(document.getText().length)), contents);
+    edit.replace(
+        document.uri,
+        new vscode.Range(document.positionAt(0), document.positionAt(document.getText().length)),
+        contents
+    );
 
     if (!await vscode.workspace.applyEdit(edit) || !await document.save()) {
         throw new Error('Could not save project configuration.');
     }
+
+    vscode.window.showInformationMessage(vscode.l10n.t("configurationSaved"));
 }
 
 function parseConfig(text: string): Record<string, unknown> {

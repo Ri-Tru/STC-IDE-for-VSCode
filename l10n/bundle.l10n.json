@@ -7,7 +7,8 @@
   "foundNoDevice": "Cannot find any devices!",
   "chooseDeviceDescription": "Choose device to be connected...",
   "chooseDeviceTitle": "Choose Device",
-  "openProjectConfig": "Please open a .stcproj.json file first.",
   "projectConfig": "Project Configuration",
-  "deviceDisconnected": "Device disconnected"
+  "deviceDisconnected": "Device disconnected",
+  "configurationSaved": "Configuration saved.",
+  "buildSuccess": "Build succeeded."
 }

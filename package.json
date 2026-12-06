@@ -20,6 +20,17 @@
         "language": "asm"
       }
     ],
+    "customEditors": [
+      {
+        "viewType": "stc-ide.configEditor",
+        "displayName": "%stc-ide.configEditor.displayName%",
+        "selector": [
+          { "filenamePattern": "stcide.json" },
+          { "filenamePattern": "**/stcide.json" }
+        ],
+        "priority": "default"
+      }
+    ],
     "commands": [
       {
         "command": "stc-ide.build",
@@ -31,14 +42,9 @@
         "title": "%title.stc-ide.connect%"
       },
       {
-        "command": "stc-ide.editConfigUI",
-        "title": "%title.stc-ide.editConfigUI%",
+        "command": "stc-ide.editConfig",
+        "title": "%title.stc-ide.editConfig%",
         "icon": "$(wand)"
-      },
-      {
-        "command": "stc-ide.editConfigFile",
-        "title": "%title.stc-ide.editConfigFile%",
-        "icon": "$(file-code)"
       }
     ],
     "menus": {
@@ -46,17 +52,12 @@
         {
           "command": "stc-ide.build",
           "group": "navigation",
-          "when": "editorLangId == c"
+          "when": "editorIsOpen"
         },
         {
-          "command": "stc-ide.editConfigUI",
+          "command": "stc-ide.editConfig",
           "group": "navigation",
-          "when": "resourceFilename == stcide.json"
-        },
-        {
-          "command": "stc-ide.editConfigFile",
-          "group": "navigation",
-          "when": "activeWebviewPanelId == stcProjectConfig"
+          "when": "editorIsOpen && resourceFilename != 'stcide.json'"
         }
       ]
     }

@@ -30,7 +30,7 @@ export function registerBuildCmd(context: vscode.ExtensionContext): void {
             vscode.workspace.fs.writeFile(asmFileUri, encoder.encode(result.asm));
             formatMemory(result).forEach(line => outputPanel.appendLine(line));
             outputPanel.show(true);
-            vscode.window.showInformationMessage("Build succeeded.");
+            vscode.window.showInformationMessage(vscode.l10n.t("buildSuccess"));
         }
     });
     context.subscriptions.push(buildCmd, outputPanel);

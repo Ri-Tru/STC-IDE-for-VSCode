@@ -7,7 +7,8 @@
   "foundNoDevice": "未找到任何设备！",
   "chooseDeviceDescription": "选择要连接的设备...",
   "chooseDeviceTitle": "选择设备",
-  "openProjectConfig": "请先打开 .stcproj.json 工程配置文件。",
   "projectConfig": "工程配置",
-  "deviceDisconnected": "设备已断开！"
+  "deviceDisconnected": "设备已断开！",
+  "configurationSaved": "配置已保存。",
+  "buildSuccess": "构建成功。"
 }
