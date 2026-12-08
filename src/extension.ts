@@ -3,6 +3,8 @@ import * as vscode from 'vscode';
 import { registerEditConfigCmd } from './editConfigCmd';
 import { registerLinkStatusBarItem } from './linkStatusBarItem';
 import { registerBuildCmd } from './buildCmd';
+import { registerProgrammingCmd } from './programmingCmd';
+import { registerOutputChannel } from './outputChannel';
 
 /**
  * 激活扩展：装配端口与核心门面、注册视图/命令/监听，并启动首次扫描。
@@ -11,9 +13,11 @@ import { registerBuildCmd } from './buildCmd';
  */
 export function activate(context: vscode.ExtensionContext): void {
     console.log("Hello World!");
+    registerOutputChannel(context);
     registerLinkStatusBarItem(context);
     registerEditConfigCmd(context);
     registerBuildCmd(context);
+    registerProgrammingCmd(context);
 }
 
 /**

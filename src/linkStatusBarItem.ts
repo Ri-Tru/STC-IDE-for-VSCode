@@ -13,9 +13,17 @@ export type connectionType = {
     device?: UsbDevice,
     port?: String
 }
+
 type DeviceQuickPickItem =
     | (vscode.QuickPickItem & { transport: 'serial'; port: string })
     | (vscode.QuickPickItem & { transport: 'usb'; device: UsbDevice });
+
+export type DeviceSelection = DeviceQuickPickItem;
+
+export interface SelectDeviceOptions {
+    /** 只保留可用于 ISP 下载的 USB HID 设备（34BF:1001）。 */
+    ispOnly?: boolean;
+}
 
 const activeConnection: connectionType = { type: null };
 let linkStatusBarItem: vscode.StatusBarItem;
@@ -48,19 +56,30 @@ export function registerLinkStatusBarItem(context: vscode.ExtensionContext): voi
     ));
 }
 
-export function getActiveConnection(): typeof activeConnection {
+export function getActiveConnection(): connectionType {
     return activeConnection;
 }
 
 /**
- * 扫描并连接至调试器。
+ * 扫描串口和 USB 设备，并让用户选择。
+ *
+ * 调试连接和烧录命令共用这一套设备枚举/选择逻辑。
  */
-async function linkToDebugger(context: vscode.ExtensionContext): Promise<void> {
+export async function selectDevice(
+    context: vscode.ExtensionContext,
+    options: SelectDeviceOptions = {}
+): Promise<DeviceSelection | undefined> {
     const deviceTable = await getDeviceTable(context);
-    const items: DeviceQuickPickItem[] = [];
+    const items: DeviceSelection[] = [];
 
     // 获取串口设备列表
-    const serialPorts = await SerialPort.list();
+    const serialPorts = await SerialPort.list().catch((error: unknown) => {
+        void vscode.window.showErrorMessage(
+            error instanceof Error ? error.message : String(error)
+        );
+        return undefined;
+    });
+    if (!serialPorts) return undefined;
     for (const port of serialPorts) {
         const id = (port.vendorId && port.productId)
             ? `${port.vendorId.toUpperCase()}:${port.productId.toUpperCase()}`
@@ -74,7 +93,8 @@ async function linkToDebugger(context: vscode.ExtensionContext): Promise<void> {
     }
 
     // 获取USB设备列表
-    for (const pid of USB_DEVICE_PIDS) {
+    const pids = options.ispOnly ? [0x1001] : USB_DEVICE_PIDS;
+    for (const pid of pids) {
         const device = await webUsb.findDeviceByIds(USB_DEVICE_VID, pid);
         if (!device) continue;
         const id = `${device.vendorId.toString(16).padStart(4, '0')}:${device.productId.toString(16).padStart(4, '0')}`.toUpperCase();
@@ -87,16 +107,21 @@ async function linkToDebugger(context: vscode.ExtensionContext): Promise<void> {
     }
     if (items.length === 0) {
         vscode.window.showErrorMessage(vscode.l10n.t("foundNoDevice"));
-        return;
+        return undefined;
     }
 
-    // 选择设备
-    const selected = await vscode.window.showQuickPick(items, {
+    return vscode.window.showQuickPick(items, {
         placeHolder: vscode.l10n.t("chooseDeviceDescription"),
         title: vscode.l10n.t("chooseDeviceTitle"),
         matchOnDescription: true
     });
+}
 
+/**
+ * 扫描并连接至调试器。
+ */
+async function linkToDebugger(context: vscode.ExtensionContext): Promise<void> {
+    const selected = await selectDevice(context);
     if (!selected) return;
 
     if (selected.transport === 'serial') {

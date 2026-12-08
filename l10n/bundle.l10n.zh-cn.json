@@ -10,5 +10,14 @@
   "projectConfig": "工程配置",
   "deviceDisconnected": "设备已断开！",
   "configurationSaved": "配置已保存。",
-  "buildSuccess": "构建成功。"
+  "buildSuccess": "构建成功。",
+  "programmingNoWorkspace": "请先打开一个工作区文件夹。",
+  "programmingNoHex": "未找到 output.hex，请先构建项目。",
+  "programmingUnsupported": "当前仅支持 Windows x64 烧录。",
+  "programmingCliMissing": "未找到内置的 newisp 可执行文件。",
+  "programmingRunning": "正在烧录...",
+  "programmingSuccess": "烧录成功。",
+  "programmingFailed": "烧录失败（退出码 {0}）。",
+  "programmingCancelled": "烧录已取消。",
+  "programmingSpawnFailed": "无法启动 newisp：{0}"
 }

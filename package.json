@@ -25,8 +25,12 @@
         "viewType": "stc-ide.configEditor",
         "displayName": "%stc-ide.configEditor.displayName%",
         "selector": [
-          { "filenamePattern": "stcide.json" },
-          { "filenamePattern": "**/stcide.json" }
+          {
+            "filenamePattern": "stcide.json"
+          },
+          {
+            "filenamePattern": "**/stcide.json"
+          }
         ],
         "priority": "default"
       }
@@ -38,25 +42,48 @@
         "icon": "$(build)"
       },
       {
-        "command": "stc-ide.connect",
-        "title": "%title.stc-ide.connect%"
+        "command": "stc-ide.programming",
+        "title": "%title.stc-ide.programming%",
+        "icon": {
+          "dark": "./assets/img/programming-dark.svg",
+          "light": "./assets/img/programming-light.svg"
+        }
+      },
+      {
+        "command": "stc-ide.debug",
+        "title": "%title.stc-ide.debug%",
+        "icon": "$(debug)"
       },
       {
         "command": "stc-ide.editConfig",
         "title": "%title.stc-ide.editConfig%",
         "icon": "$(wand)"
+      },
+      {
+        "command": "stc-ide.connect",
+        "title": "%title.stc-ide.connect%"
       }
     ],
     "menus": {
       "editor/title": [
         {
           "command": "stc-ide.build",
-          "group": "navigation",
+          "group": "navigation@1",
+          "when": "editorIsOpen"
+        },
+        {
+          "command": "stc-ide.programming",
+          "group": "navigation@2",
+          "when": "editorIsOpen"
+        },
+        {
+          "command": "stc-ide.debug",
+          "group": "navigation@3",
           "when": "editorIsOpen"
         },
         {
           "command": "stc-ide.editConfig",
-          "group": "navigation",
+          "group": "navigation@4",
           "when": "editorIsOpen && resourceFilename != 'stcide.json'"
         }
       ]

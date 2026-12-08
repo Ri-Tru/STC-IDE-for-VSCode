@@ -1,8 +1,9 @@
 import * as vscode from 'vscode';
 import { compileProject, formatMemory } from 'stc-cc-compiler';
+import { getOutputChannel } from './outputChannel';
 
 export function registerBuildCmd(context: vscode.ExtensionContext): void {
-    const outputPanel = vscode.window.createOutputChannel("STC-IDE");
+    const outputPanel = getOutputChannel();
 
     const buildCmd = vscode.commands.registerCommand("stc-ide.build", async (file: vscode.Uri) => {
         const configFile = vscode.Uri.joinPath(vscode.workspace.getWorkspaceFolder(file)!.uri, "stcide.json");
@@ -33,5 +34,5 @@ export function registerBuildCmd(context: vscode.ExtensionContext): void {
             vscode.window.showInformationMessage(vscode.l10n.t("buildSuccess"));
         }
     });
-    context.subscriptions.push(buildCmd, outputPanel);
+    context.subscriptions.push(buildCmd);
 }

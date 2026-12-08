@@ -1,5 +1,7 @@
 {
   "title.stc-ide.build": "构建项目",
+  "title.stc-ide.programming":"烧录代码",
+  "title.stc-ide.debug": "调试代码",
   "title.stc-ide.connect": "连接设备",
   "title.stc-ide.editConfig": "项目配置",
   "stc-ide.configEditor.displayName": "STC IDE工程配置"

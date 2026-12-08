@@ -10,5 +10,14 @@
   "projectConfig": "Project Configuration",
   "deviceDisconnected": "Device disconnected",
   "configurationSaved": "Configuration saved.",
-  "buildSuccess": "Build succeeded."
+  "buildSuccess": "Build succeeded.",
+  "programmingNoWorkspace": "Open a workspace folder before programming.",
+  "programmingNoHex": "output.hex was not found. Build the project first.",
+  "programmingUnsupported": "Programming is currently supported only on Windows x64.",
+  "programmingCliMissing": "The bundled newisp executable was not found.",
+  "programmingRunning": "Programming...",
+  "programmingSuccess": "Programming succeeded.",
+  "programmingFailed": "Programming failed (exit code {0}).",
+  "programmingCancelled": "Programming cancelled.",
+  "programmingSpawnFailed": "Could not start newisp: {0}"
 }
