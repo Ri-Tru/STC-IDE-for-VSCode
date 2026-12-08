@@ -4,5 +4,6 @@
   "title.stc-ide.debug": "Debug",
   "title.stc-ide.connect": "Connect to device",
   "title.stc-ide.editConfig": "Project Configuration",
+  "title.stc-ide.showInfo": "STC IDE: Show Extension Information",
   "stc-ide.configEditor.displayName": "STC IDE Project Config"
 }

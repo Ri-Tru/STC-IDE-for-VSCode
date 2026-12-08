@@ -19,5 +19,7 @@
   "programmingSuccess": "烧录成功。",
   "programmingFailed": "烧录失败（退出码 {0}）。",
   "programmingCancelled": "烧录已取消。",
-  "programmingSpawnFailed": "无法启动 newisp：{0}"
+  "programmingSpawnFailed": "无法启动 newisp：{0}",
+  "issueAt": "如有疑问，请前往 https://github.com/Ri-Tru/STC-IDE-for-VSCode/issues 提交issue。",
+  "includeInfoWhenFillingIssue": "在提交issue或bug报告时，请附上以上信息。"
 }

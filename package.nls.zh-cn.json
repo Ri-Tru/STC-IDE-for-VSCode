@@ -4,5 +4,6 @@
   "title.stc-ide.debug": "调试代码",
   "title.stc-ide.connect": "连接设备",
   "title.stc-ide.editConfig": "项目配置",
+  "title.stc-ide.showInfo": "STC IDE: 显示扩展信息",
   "stc-ide.configEditor.displayName": "STC IDE工程配置"
 }

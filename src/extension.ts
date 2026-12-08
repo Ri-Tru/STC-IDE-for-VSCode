@@ -5,6 +5,7 @@ import { registerLinkStatusBarItem } from './linkStatusBarItem';
 import { registerBuildCmd } from './buildCmd';
 import { registerProgrammingCmd } from './programmingCmd';
 import { registerOutputChannel } from './outputChannel';
+import { registerShowInfoCmd } from './showInfoCmd';
 
 /**
  * 激活扩展：装配端口与核心门面、注册视图/命令/监听，并启动首次扫描。
@@ -18,6 +19,7 @@ export function activate(context: vscode.ExtensionContext): void {
     registerEditConfigCmd(context);
     registerBuildCmd(context);
     registerProgrammingCmd(context);
+    registerShowInfoCmd(context);
 }
 
 /**
