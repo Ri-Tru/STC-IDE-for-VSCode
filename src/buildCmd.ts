@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { compileProject, formatMemory } from 'stc-cc-compiler';
+import { compileProject, formatMemory } from '@stc-toolchain/compiler';
 import { getOutputChannel } from './outputChannel';
 
 export function registerBuildCmd(context: vscode.ExtensionContext): void {

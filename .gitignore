@@ -3,3 +3,6 @@ ref/
 node_modules/
 .acl-recovery/
 .npm-cache/
+
+example/*.hex
+example/*.asm

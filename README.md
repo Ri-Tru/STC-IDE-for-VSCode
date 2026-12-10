@@ -10,7 +10,7 @@ Develop STC 8051 / MCS251 microcontrollers in Visual Studio Code: project config
 ## Features
 
 - Visual editor for `stcide.json`
-- Build with `stc-cc-compiler`, producing `output.hex` / `output.asm`
+- Build with `@stc-toolchain/compiler`, producing `output.hex` / `output.asm`
 - Flash with the bundled `newisp.exe`: serial and USB HID
 - Device picker and connection status bar
 - Extension/tool version info and Chinese/English UI

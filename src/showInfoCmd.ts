@@ -53,7 +53,7 @@ async function getStcgalVersion(context: vscode.ExtensionContext): Promise<strin
 async function getStcToolchainVersion(): Promise<string> {
     let version: string = 'unknown';
     try {
-        version = require('stc-cc-compiler/package.json').version;
+        version = require('@stc-toolchain/compiler/package.json').version;
     } catch (err) {
         console.error('Failed to get info of stc-toolchain', err);
     }

@@ -1,0 +1,27 @@
+{
+  "kind": "stc251-project",
+  "v": 3,
+  "name": "25-高级PWM1-PWM2-PWM3-PWM4，驱动P6口呼吸灯实验程序",
+  "target": "AI8051U",
+  "eepromSize": 1024,
+  "stringEncoding": "gb2312",
+  "libs": [],
+  "includePaths": [],
+  "defines": [],
+  "includes": [
+    "**/*.c",
+    "**/*.h",
+    "**/*.hpp",
+    "**/*.inc",
+    "**/*.lib"
+  ],
+  "excludes": [],
+  "compile": {
+    "eepromCode": false,
+    "vecFollow": false,
+    "atomicRangeProtect": false,
+    "optimize": true,
+    "keepUnusedFunctions": false
+  },
+  "keilDevice": ""
+}

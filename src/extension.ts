@@ -13,7 +13,7 @@ import { registerShowInfoCmd } from './showInfoCmd';
  * @param context 扩展上下文，所有可释放资源都会挂到 `subscriptions`
  */
 export function activate(context: vscode.ExtensionContext): void {
-    console.log("Hello World!");
+    console.log("Extension activating...");
     registerOutputChannel(context);
     registerLinkStatusBarItem(context);
     registerEditConfigCmd(context);

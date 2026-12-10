@@ -133,8 +133,8 @@
   "license": "GPL-3.0-or-later",
   "type": "commonjs",
   "dependencies": {
+    "@stc-toolchain/compiler": "file:3rd/stc-toolchain-compiler.tgz",
     "serialport": "^13.0.0",
-    "stc-cc-compiler": "file:3rd/stc-cc-compiler-0.4.0.tgz",
     "usb": "^3.3.1"
   }
 }
