@@ -7,8 +7,8 @@ STC 设备端核心组件：
 
 协议细节：
 
-- [SWD 协议](docs/SWD_PROTOCOL.md)
-- [USB-ICE 协议与用法](docs/USB_ICE.md)
+- [SWD 协议](swd-protocol.md)
+- [USB-ICE 协议与用法](usb-ice.md)
 
 ## 包只负责
 
@@ -63,7 +63,7 @@ await ice.writeMem('code', 0x0000, code);
 USB-ICE 的命令由 `sim_core` 构造，再用 `wrapOut()` 包成 USB 信封；应答用 `unwrapIn()` / `parseReply()` 解析。  
 读写分块：读 56B，写 49B。
 
-断点是软件断点：`0xB9` 补丁 + 原字节恢复。完整流程、与常规硬件的区别、当前包的能力边界见 [`docs/USB_ICE.md`](docs/USB_ICE.md#5-断点web-ide-的实际流程)。
+断点是软件断点：`0xB9` 补丁 + 原字节恢复。完整流程、与常规硬件的区别、当前包的能力边界见 [`usb-ice.md`](usb-ice.md#5-断点web-ide-的实际流程)。
 
 ## 传输层
 
@@ -89,4 +89,4 @@ interface Transport {
 - Link1D 的 48 字节寄存器快照只有 PC 偏移是确定的。
 - 8 个硬件断点是否同时可用需要真机验证。
 - 烧录流程（解锁/扇区/等待/校验）不在本包内。
-- USB-ICE 走仿真器，不等于真实硬件调试；协议细节见 `docs/USB_ICE.md`。
+- USB-ICE 走仿真器，不等于真实硬件调试；协议细节见 `usb-ice.md`。

@@ -11,6 +11,12 @@ npm run compile
 
 Press `F5` in VS Code to launch the Extension Development Host. Use `npm run watch` for incremental TypeScript builds.
 
+## Branching
+
+- All development happens on the `dev` branch. `main` is kept stable.
+- Create feature branches from `dev` and open pull requests against `dev`.
+- Do not commit feature work directly to `main`.
+
 ## Conventions
 
 - 4 spaces for TypeScript, 2 spaces for JSON / Markdown.
@@ -21,10 +27,10 @@ Press `F5` in VS Code to launch the Extension Development Host. Use `npm run wat
 
 ## Submitting
 
-1. Branch from `main`.
+1. Branch from `dev`, not `main`.
 2. Keep commits focused and explain what changed and why.
 3. Run `npm run compile` and `npm run test:unit` before submitting.
-4. Describe verification and known limitations in the PR.
+4. Describe verification and known limitations in the PR, and target `dev`.
 
 ## License
 

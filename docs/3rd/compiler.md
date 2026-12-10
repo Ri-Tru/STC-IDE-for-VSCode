@@ -180,13 +180,15 @@ const result = compileProject(configText); // 或编译前把 files[].content �
 }
 ```
 
-完整字段、头文件规则、宏、库、高级选项：
+完整字段、头文件规则、宏、库、高级选项见上游包内文档：
 
-- 📘 [项目配置文件指南](docs/PROJECT_CONFIG.md)
-- 📋 [JSON Schema](docs/project.schema.json)
-- 📚 [JavaScript API](docs/API.md)
-- 🧪 [型号一览](docs/TARGETS.md)
-- 🔧 [编译器抽离说明](docs/EXTRACTION.md)
+- `docs/PROJECT_CONFIG.md`：项目配置文件指南
+- `docs/project.schema.json`：JSON Schema
+- `docs/API.md`：JavaScript API
+- `docs/TARGETS.md`：型号一览
+- `docs/EXTRACTION.md`：编译器抽离说明
+
+> 这些上游文档在 tarball 包内，未解压到本仓库；需要时从 `3rd/stc-toolchain-compiler.tgz` 中查看。
 
 ---
 

@@ -44,8 +44,13 @@ npm run compile
 
 ## 贡献
 
-见 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)。
+见 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)。开发统一在 `dev` 分支进行。
+
+## 文档
+
+- [第三方工具链文档](../3rd/README.md)
+- [项目配置说明](../project-config.md)
 
 ## 许可证
 
-GPL-3.0-or-later，见 [LICENSE](LICENSE)。
+GPL-3.0-or-later，见 [LICENSE](../../LICENSE)。

@@ -44,7 +44,12 @@ Press `F5` in VS Code to launch the Extension Development Host. Then open a proj
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Development is unified on the `dev` branch.
+
+## Documentation
+
+- [Third-party toolchain docs](docs/3rd/README.md)
+- [Project configuration](docs/project-config.md)
 
 ## License
 
