@@ -20,6 +20,15 @@
   "programmingFailed": "烧录失败（退出码 {0}）。",
   "programmingCancelled": "烧录已取消。",
   "programmingSpawnFailed": "无法启动 newisp：{0}",
+  "debugNoWorkspace": "请先打开一个工作区文件夹。",
+  "debugCompileFailed": "编译失败，请查看 STC-IDE 输出。",
+  "debugInfoSummary": "DebugInfo：{0} 行、{1} 个函数、{2} 个全局变量。",
+  "debugCoresLoaded": "设备 WASM 核心已加载。",
+  "debugUsingDevice": "USB 调试器：{0}",
+  "debugTransportCheck": "调试传输检查（DAP 适配器尚未实现）。",
+  "debugNoSource": "当前 PC 没有对应的源码行。",
+  "debugFailed": "调试连接失败：{0}",
+  "debugUsbIceIsaUnsupported": "USB-ICE 仿真器只支持 8 位 8051 目标。AI8051U/STC32（MCS251）请使用 Link1D SWD。",
   "issueAt": "如有疑问，请前往 https://github.com/Ri-Tru/STC-IDE-for-VSCode/issues 提交issue。",
   "includeInfoWhenFillingIssue": "在提交issue或bug报告时，请附上以上信息。"
 }

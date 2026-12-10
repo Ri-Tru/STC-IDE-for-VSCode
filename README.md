@@ -13,6 +13,7 @@ Develop STC 8051 / MCS251 microcontrollers in Visual Studio Code: project config
 - Build with `@stc-toolchain/compiler`, producing `output.hex` / `output.asm`
 - Flash with the bundled `newisp.exe`: serial and USB HID
 - Device picker and connection status bar
+- USB-ICE (sim) and Link1D SWD debugging support
 - Extension/tool version info and Chinese/English UI
 
 ## Quick Start
@@ -37,8 +38,9 @@ Press `F5` in VS Code to launch the Extension Development Host. Then open a proj
 | `stc-ide.editConfig` | Open the project configuration |
 | `stc-ide.connect` | Select/disconnect a device |
 | `stc-ide.showInfo` | Show extension and tool versions |
+| `stc-ide.debug` | Debug with USB-ICE / Link1D |
 
-`stc-ide.debug` is currently a placeholder.
+`stc-ide.debug` starts an inline DAP session with stop-on-entry, source mapping, globals and registers. USB-ICE loads the compiled HEX and supports run/pause/step, but **breakpoints are disabled** on USB-ICE; use Link1D for breakpoints. Link1D uses SWD against the already-programmed target.
 
 ## Contributing
 

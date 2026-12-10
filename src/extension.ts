@@ -4,8 +4,10 @@ import { registerEditConfigCmd } from './editConfigCmd';
 import { registerLinkStatusBarItem } from './linkStatusBarItem';
 import { registerBuildCmd } from './buildCmd';
 import { registerProgrammingCmd } from './programmingCmd';
+import { registerDebugCmd } from './debugCmd';
 import { registerOutputChannel } from './outputChannel';
 import { registerShowInfoCmd } from './showInfoCmd';
+import { console } from 'inspector';
 
 /**
  * 激活扩展：装配端口与核心门面、注册视图/命令/监听，并启动首次扫描。
@@ -19,7 +21,9 @@ export function activate(context: vscode.ExtensionContext): void {
     registerEditConfigCmd(context);
     registerBuildCmd(context);
     registerProgrammingCmd(context);
+    registerDebugCmd(context);
     registerShowInfoCmd(context);
+    console.log("Extension activated.");
 }
 
 /**

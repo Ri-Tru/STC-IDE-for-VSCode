@@ -19,7 +19,16 @@
   "programmingSuccess": "Programming succeeded.",
   "programmingFailed": "Programming failed (exit code {0}).",
   "programmingCancelled": "Programming cancelled.",
-  "programmingSpawnFailed": "Could not start newisp: {0}",  
+  "programmingSpawnFailed": "Could not start newisp: {0}",
+  "debugNoWorkspace": "Open a workspace folder before debugging.",
+  "debugCompileFailed": "Compilation failed. See the STC-IDE output.",
+  "debugInfoSummary": "DebugInfo: {0} lines, {1} functions, {2} globals.",
+  "debugCoresLoaded": "Device WASM cores loaded.",
+  "debugUsingDevice": "USB debugger: {0}",
+  "debugTransportCheck": "Debug transport check (DAP adapter not implemented yet).",
+  "debugNoSource": "No source mapping for the current PC.",
+  "debugFailed": "Debug connection failed: {0}",
+  "debugUsbIceIsaUnsupported": "USB-ICE sim only supports 8-bit 8051 targets. For AI8051U/STC32 (MCS251), use Link1D SWD.",
   "issueAt": "If you encounter any problems, please open an issue on GitHub at https://github.com/Ri-Tru/STC-IDE-for-VSCode/issues.",
   "includeInfoWhenFillingIssue": "Please include the above information when filing an issue or bug report."
 }

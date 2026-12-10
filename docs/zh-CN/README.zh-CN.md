@@ -10,9 +10,10 @@
 ## 功能
 
 - `stcide.json` 可视化配置界面
-- 基于 `stc-cc-compiler` 构建，生成 `output.hex` / `output.asm`
+- 基于 `@stc-toolchain/compiler` 构建，生成 `output.hex` / `output.asm`
 - 基于内置 `newisp.exe` 烧录：串口与 USB HID
 - 设备选择与连接状态栏
+- USB-ICE（sim）与 Link1D SWD 调试支持
 - 扩展/工具版本信息，中英文界面
 
 ## 快速开始
@@ -37,8 +38,9 @@ npm run compile
 | `stc-ide.editConfig` | 打开项目配置 |
 | `stc-ide.connect` | 选择/断开设备 |
 | `stc-ide.showInfo` | 显示扩展与工具版本 |
+| `stc-ide.debug` | 使用 USB-ICE / Link1D 调试 |
 
-`stc-ide.debug` 目前只是预留命令。
+`stc-ide.debug` 会启动内联 DAP 调试会话，支持停下在入口、源码映射、全局变量和寄存器。USB-ICE 会自动装载编译后的 HEX，支持运行/暂停/单步，但**不支持断点**；需要断点请使用 Link1D。Link1D 使用 SWD，目标需事先烧录。
 
 ## 贡献
 

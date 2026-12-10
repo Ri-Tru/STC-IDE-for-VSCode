@@ -23,6 +23,10 @@ export type DeviceSelection = DeviceQuickPickItem;
 export interface SelectDeviceOptions {
     /** 只保留可用于 ISP 下载的 USB HID 设备（34BF:1001）。 */
     ispOnly?: boolean;
+    /** 只枚举指定传输类型；省略时串口和 USB 都枚举。 */
+    transport?: 'serial' | 'usb';
+    /** 覆盖 USB PID 列表。 */
+    usbPids?: number[];
 }
 
 const activeConnection: connectionType = { type: null };
@@ -73,37 +77,42 @@ export async function selectDevice(
     const items: DeviceSelection[] = [];
 
     // 获取串口设备列表
-    const serialPorts = await SerialPort.list().catch((error: unknown) => {
-        void vscode.window.showErrorMessage(
-            error instanceof Error ? error.message : String(error)
-        );
-        return undefined;
-    });
-    if (!serialPorts) return undefined;
-    for (const port of serialPorts) {
-        const id = (port.vendorId && port.productId)
-            ? `${port.vendorId.toUpperCase()}:${port.productId.toUpperCase()}`
-            : undefined;
-        items.push({
-            transport: 'serial',
-            port: port.path,
-            label: port.path,
-            description: id ? (deviceTable[id] ?? id) : vscode.l10n.t("unknowDevice")
+    if (options.transport !== 'usb') {
+        const serialPorts = await SerialPort.list().catch((error: unknown) => {
+            void vscode.window.showErrorMessage(
+                error instanceof Error ? error.message : String(error)
+            );
+            return undefined;
         });
+        if (!serialPorts) return undefined;
+        for (const port of serialPorts) {
+            const id = (port.vendorId && port.productId)
+                ? `${port.vendorId.toUpperCase()}:${port.productId.toUpperCase()}`
+                : undefined;
+            items.push({
+                transport: 'serial',
+                port: port.path,
+                label: port.path,
+                description: id ? (deviceTable[id] ?? id) : vscode.l10n.t("unknowDevice")
+            });
+        }
     }
 
     // 获取USB设备列表
-    const pids = options.ispOnly ? [0x1001] : USB_DEVICE_PIDS;
-    for (const pid of pids) {
-        const device = await webUsb.findDeviceByIds(USB_DEVICE_VID, pid);
-        if (!device) continue;
-        const id = `${device.vendorId.toString(16).padStart(4, '0')}:${device.productId.toString(16).padStart(4, '0')}`.toUpperCase();
-        items.push({
-            transport: 'usb',
-            device,
-            label: device.productName || vscode.l10n.t("unknowDevice"),
-            description: deviceTable[id] ?? id
-        });
+    if (options.transport !== 'serial') {
+        const pids = options.usbPids
+            ?? (options.ispOnly ? [0x1001] : USB_DEVICE_PIDS);
+        for (const pid of pids) {
+            const device = await webUsb.findDeviceByIds(USB_DEVICE_VID, pid);
+            if (!device) continue;
+            const id = `${device.vendorId.toString(16).padStart(4, '0')}:${device.productId.toString(16).padStart(4, '0')}`.toUpperCase();
+            items.push({
+                transport: 'usb',
+                device,
+                label: device.productName || vscode.l10n.t("unknowDevice"),
+                description: deviceTable[id] ?? id
+            });
+        }
     }
     if (items.length === 0) {
         vscode.window.showErrorMessage(vscode.l10n.t("foundNoDevice"));
